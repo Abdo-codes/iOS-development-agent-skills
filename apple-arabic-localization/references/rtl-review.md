@@ -36,6 +36,8 @@ Capture screenshots or accessibility snapshots for both locales. Do not rely on 
 - Avoid baking in “left means back” assumptions
 - Recheck any custom back/next buttons, disclosure rows, and carousel controls in both locales
 - Review progress bars, carousels, swipe actions, and transitions separately. These often need an explicit decision about whether they mirror or stay fixed.
+- Do not mirror a graphic that shows time or geography (for example a Fajr-to-Maghrib sun arc). Keep it in its real direction in RTL.
+- Some SF Symbols (for example `speaker.wave.2.fill`) mirror in RTL by design. That is expected. Custom glyphs and raster chevrons do not mirror, so check them by hand.
 
 ## Mixed Content And Bidirectional Text
 
