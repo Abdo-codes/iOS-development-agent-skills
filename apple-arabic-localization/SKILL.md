@@ -68,8 +68,8 @@ Tab labels, chart month names, seeded tips, scheduled notification text — anyt
 **RTL fixes regress English.**
 Flipping icons, swapping padding, or changing alignment to fix Arabic often breaks the same screen in English. Every RTL change needs a matching LTR check. Common victims: custom back buttons, disclosure indicators, sign placement in financial amounts, and carousel/swipe controls.
 
-**`.environment(\.layoutDirection, .rightToLeft)` applied at the wrong level.**
-Applied at the root, this force-flips everything including system controls that already handle RTL correctly, causing double-flipping. Apply it only where actually needed, or better, let the system derive it from the active locale.
+**`\.layoutDirection` applied at the wrong level.**
+With an in-app language switch, set `\.layoutDirection` once at the app root, next to `\.locale`, and derive both from the active language (for example `appLanguage.isRightToLeft ? .rightToLeft : .leftToRight`). Setting `\.locale` alone does not flip the layout. Do not force `.rightToLeft` again in subviews: it breaks English, and content that is already mirrored by hand flips twice. Override a subview only when its content has a fixed direction, such as a phone number. If the app only follows the system language, set neither, because the system already picks the direction.
 
 **Notification and reminder copy is never localized.**
 Engineers localize views but forget `UNMutableNotificationContent` titles and bodies, reminder strings in reducers, and widget timeline entries. These are user-facing strings that need localization resources too.
